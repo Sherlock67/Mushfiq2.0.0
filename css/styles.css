@@ -4692,11 +4692,10 @@ td:last-child {
     border-bottom: 1px solid var(--color-1);
 }
 
-/* flag fields the browser has marked invalid, but only after a submit
-   attempt so the form does not look angry on first paint */
-.s-footer .contact-form.was-validated :invalid {
-    border-bottom-color: var(--color-1-light);
-}
+/* flag invalid fields only after a submit attempt, and only on the inputs
+   themselves - a bare :invalid also matches the <form>, and it fires while
+   the user is still mid-word, which made fields look wrong as they typed */
+
 
 .contact-form textarea {
     min-height: calc(6 * var(--space));
@@ -4909,4 +4908,100 @@ td:last-child {
     overflow     : hidden;
     opacity      : 0;
     pointer-events: none;
+}
+
+/* Chrome paints autofilled fields with its own background and text colour.
+   The theme's global rule tints them with --color-1, which reads as red text
+   on the dark footer, so pin them to white here. The huge background-color
+   transition is the standard trick to stop Chrome's yellow wash. */
+.s-footer .contact-form input:-webkit-autofill,
+.s-footer .contact-form input:-webkit-autofill:hover,
+.s-footer .contact-form input:-webkit-autofill:focus,
+.s-footer .contact-form input:-webkit-autofill:active,
+.s-footer .contact-form textarea:-webkit-autofill,
+.s-footer .contact-form textarea:-webkit-autofill:hover,
+.s-footer .contact-form textarea:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    caret-color            : #fff;
+    -webkit-box-shadow     : 0 0 0 1000px var(--color-3) inset;
+    box-shadow             : 0 0 0 1000px var(--color-3) inset;
+    -webkit-transition     : background-color 5000s ease-in-out 0s;
+    transition             : background-color 5000s ease-in-out 0s;
+}
+
+/* keep the caret white; do NOT set -webkit-text-fill-color here, because it
+   also overrides the placeholder colour and makes placeholders look like
+   real typed text */
+.s-footer .contact-form input[type="text"],
+.s-footer .contact-form input[type="email"],
+.s-footer .contact-form textarea {
+    caret-color: #fff;
+}
+
+/* placeholders stay clearly dimmer than entered text */
+.s-footer .contact-form input::-moz-placeholder,
+.s-footer .contact-form textarea::-moz-placeholder {
+    color                  : var(--color-gray-14);
+    -webkit-text-fill-color: var(--color-gray-14);
+    opacity                : 1;
+}
+
+.s-footer .contact-form input::placeholder,
+.s-footer .contact-form textarea::placeholder {
+    color                  : var(--color-gray-14);
+    -webkit-text-fill-color: var(--color-gray-14);
+    opacity                : 1;
+}
+
+/* invalid state must come after the base input colours to win the cascade */
+.s-footer .contact-form.was-validated input[type="text"]:invalid,
+.s-footer .contact-form.was-validated input[type="email"]:invalid,
+.s-footer .contact-form.was-validated textarea:invalid {
+    border-bottom: 1px solid var(--color-1-light);
+}
+
+/* --------------------------------------------------------------------
+ * ## contact form text colour (final override)
+ *
+ * The theme sets `color: var(--color-text)` (#181818) on :focus for every
+ * input, which is black-on-black inside the dark footer. These rules pin
+ * the entered text to white in every state - base, hover, focus, active
+ * and after validation - and set -webkit-text-fill-color too, since that
+ * property beats `color` in WebKit/Blink when both are present.
+ * -------------------------------------------------------------------- */
+.s-footer .contact-form input[type="text"],
+.s-footer .contact-form input[type="email"],
+.s-footer .contact-form input[type="text"]:hover,
+.s-footer .contact-form input[type="email"]:hover,
+.s-footer .contact-form input[type="text"]:focus,
+.s-footer .contact-form input[type="email"]:focus,
+.s-footer .contact-form input[type="text"]:active,
+.s-footer .contact-form input[type="email"]:active,
+.s-footer .contact-form textarea,
+.s-footer .contact-form textarea:hover,
+.s-footer .contact-form textarea:focus,
+.s-footer .contact-form textarea:active,
+.s-footer .contact-form.was-validated input:invalid,
+.s-footer .contact-form.was-validated textarea:invalid,
+.s-footer .contact-form.was-validated input:valid,
+.s-footer .contact-form.was-validated textarea:valid {
+    color                  : #fff;
+    -webkit-text-fill-color: #fff;
+    caret-color            : #fff;
+}
+
+/* placeholders must be re-asserted after the block above, since setting
+   -webkit-text-fill-color on the input also tints its placeholder */
+.s-footer .contact-form input::-moz-placeholder,
+.s-footer .contact-form textarea::-moz-placeholder {
+    color                  : var(--color-gray-14);
+    -webkit-text-fill-color: var(--color-gray-14);
+    opacity                : 1;
+}
+
+.s-footer .contact-form input::placeholder,
+.s-footer .contact-form textarea::placeholder {
+    color                  : var(--color-gray-14);
+    -webkit-text-fill-color: var(--color-gray-14);
+    opacity                : 1;
 }
