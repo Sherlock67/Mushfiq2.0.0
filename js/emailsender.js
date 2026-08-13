@@ -12,10 +12,20 @@
 
     'use strict';
 
+    /* These identifiers are public by design - they ship in the page source and
+     * cannot be hidden in a static site. The protections that actually matter
+     * live in the EmailJS dashboard: allowed origins, reCAPTCHA and rate limits.
+     * The checks below only filter naive form-spam bots. */
     const PUBLIC_KEY    = 'FfDG2wmIWrZuFjhQx';
     const SERVICE_ID    = 'service_zd4k24a';
     const TEMPLATE_ID   = 'template_2ccvei7';
     const CONTACT_EMAIL = 'alammushfiqul366@gmail.com';
+
+    const MIN_FILL_MS   = 3000;             // humans take longer than this to fill the form
+    const COOLDOWN_MS   = 60 * 1000;        // one send per minute per browser
+    const COOLDOWN_KEY  = 'contactFormLastSent';
+
+    const loadedAt = Date.now();
 
     if (typeof emailjs === 'undefined') {
         console.error('EmailJS failed to load; contact form is disabled.');
@@ -48,6 +58,33 @@
 
         form.addEventListener('submit', function(event) {
             event.preventDefault();
+
+            
+            const honeypot = document.getElementById('cf-website');
+            if (honeypot && honeypot.value !== '') {
+                form.reset();
+                setStatus('Thanks! Your message has been sent.', 'success');
+                return;
+            }
+
+            if (Date.now() - loadedAt < MIN_FILL_MS) {
+                setStatus('That was a little too quick - please try again.', 'error');
+                return;
+            }
+
+            let lastSent = 0;
+            try {
+                lastSent = parseInt(window.localStorage.getItem(COOLDOWN_KEY), 10) || 0;
+            } catch (e) {
+                lastSent = 0;   // storage blocked (private mode); skip the throttle
+            }
+
+            const waitMs = COOLDOWN_MS - (Date.now() - lastSent);
+            if (waitMs > 0) {
+                setStatus('You have just sent a message. Please wait ' +
+                    Math.ceil(waitMs / 1000) + ' seconds before sending another.', 'error');
+                return;
+            }
 
             // rely on the browser's own constraint validation
             form.classList.add('was-validated');
@@ -101,6 +138,11 @@
 
             emailjs.send(SERVICE_ID, TEMPLATE_ID, params)
                 .then(function() {
+                    try {
+                        window.localStorage.setItem(COOLDOWN_KEY, String(Date.now()));
+                    } catch (e) {
+                        /* storage unavailable - throttle simply does not persist */
+                    }
                     form.reset();
                     form.classList.remove('was-validated');
                     setStatus('Thanks! Your message has been sent.', 'success');

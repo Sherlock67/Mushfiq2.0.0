@@ -4897,3 +4897,16 @@ td:last-child {
         grid-template-columns: 1fr;
     }
 }
+
+/* honeypot - visually gone but still "fillable" by naive bots. Deliberately
+   not display:none, which some bots know to skip. */
+.contact-form__hp {
+    position     : absolute;
+    left         : -9999px;
+    top          : auto;
+    width        : 1px;
+    height       : 1px;
+    overflow     : hidden;
+    opacity      : 0;
+    pointer-events: none;
+}

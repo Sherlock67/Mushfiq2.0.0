@@ -333,6 +333,13 @@
                             <textarea class="u-fullwidth" id="cf-message" name="message" rows="5"
                                 placeholder="Your message" required></textarea>
                         </div>
+                        <!-- honeypot: hidden from humans, bots fill every field they find.
+                             aria-hidden + tabindex keep it away from screen readers too. -->
+                        <div class="contact-form__hp" aria-hidden="true">
+                            <label for="cf-website">Website</label>
+                            <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+
                         <button type="submit" class="btn btn--primary contact-form__submit">
                             Send Message
                         </button>
