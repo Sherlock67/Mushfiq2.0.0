@@ -118,6 +118,7 @@
 
   /* others
    */
+    --color-surface-raised: var(--color-white);
     --color-body-bg: var(--color-gray-1);
     --color-border : rgba(0, 0, 0, .1);
     --border-radius: 5px;
@@ -4504,7 +4505,7 @@ td:last-child {
     height          : 12px;
     width           : 12px;
     border-radius   : 50%;
-    background-color: #fff;
+    background-color: var(--color-body-bg);
     border          : 2px solid var(--color-gray-11);
 }
 
@@ -4745,7 +4746,7 @@ td:last-child {
 
 .works {
     display              : grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(34rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(38rem, 100%), 1fr));
     gap                  : var(--vspace-1);
     margin-top           : var(--vspace-1);
 }
@@ -4753,6 +4754,8 @@ td:last-child {
 .works__item {
     display         : flex;
     flex-direction  : column;
+    /* keeps a lone card from stretching the full column width */
+    max-width       : 64rem;
     background-color: var(--color-gray-9);
     border          : 1px solid var(--color-gray-11);
     border-radius   : 4px;
@@ -4817,7 +4820,7 @@ td:last-child {
     font-weight     : 500;
     line-height     : 1;
     color           : var(--color-text);
-    background-color: #fff;
+    background-color: var(--color-surface-raised);
     border          : 1px solid var(--color-gray-11);
     border-radius   : 1000px;
     padding         : 0.55rem 1.1rem;
@@ -5261,4 +5264,405 @@ td:last-child {
     color                  : var(--color-gray-14);
     -webkit-text-fill-color: var(--color-gray-14);
     opacity                : 1;
+}
+
+
+/* ===================================================================
+ * # POLISH
+ *
+ * consistency pass over the sections added on top of the template:
+ * matching vertical rhythm, keyboard-visible focus, and motion that
+ * backs off when the viewer has asked it to.
+ * =================================================================== */
+
+/* --------------------------------------------------------------------
+ * ## vertical rhythm
+ *
+ * about, resume and research all open on --vspace-7; works opened on
+ * --vspace-6, which read as a hiccup in the run of sections.
+ * -------------------------------------------------------------------- */
+.s-works {
+    padding-top: var(--vspace-7);
+}
+
+/* the header goes sticky past the hero, so leave it room when a section
+   is jumped to without JS (the MoveTo tolerance covers the JS path)
+ */
+.target-section {
+    scroll-margin-top: 9rem;
+}
+
+/* --------------------------------------------------------------------
+ * ## focus
+ *
+ * the template signals focus with colour alone, which is invisible to
+ * anyone tabbing through. these are the controls added since.
+ * -------------------------------------------------------------------- */
+.works__title a:focus-visible,
+.works__link:focus-visible,
+.experience__demos-link:focus-visible,
+.s-about__list a:focus-visible {
+    outline       : 2px solid var(--color-1);
+    outline-offset: 3px;
+    border-radius : 2px;
+}
+
+/* --------------------------------------------------------------------
+ * ## demos
+ *
+ * a hairline sets the demo list apart from the bullets above it without
+ * adding another heading weight to the column.
+ * -------------------------------------------------------------------- */
+.experience__demos {
+    border-top : 1px solid var(--color-gray-11);
+    padding-top: var(--vspace-0_5);
+}
+
+/* --------------------------------------------------------------------
+ * ## motion
+ * -------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+    .works__item,
+    .works__item:hover,
+    .skills__item,
+    .skills__item:hover,
+    .works__link span,
+    .works__link:hover span {
+        transition: none;
+        transform : none;
+    }
+}
+
+/* --------------------------------------------------------------------
+ * ## about portrait
+ *
+ * the intro grid stretches its items, so once the text column grew past
+ * the photo the offset accent frame kept going with it. pin the figure
+ * to its own height and let the text run long beside it.
+ * -------------------------------------------------------------------- */
+.s-about__portrait {
+    align-self: start;
+}
+
+
+
+/* ===================================================================
+ * # DARK MODE
+ *
+ * the palette is fully tokenized on :root, so dark mode is a matter of
+ * redefining tokens rather than restyling components. two rules govern
+ * the neutral ramp and everything else follows from them:
+ *
+ *   gray-1 .. gray-10  are surfaces  (page, cards, chips)
+ *   gray-11 .. gray-19 are ink       (borders, secondary text, text)
+ *
+ * so the ramp is rebuilt dark-to-light instead of light-to-dark, and
+ * every component that reads a token lands correctly without edits.
+ * the few tokens that resolve to another token which does NOT flip
+ * (--color-text-dark, the stroke-button hover pair, the loader) are
+ * re-pointed by hand below.
+ *
+ * keyed on [data-theme], not on prefers-color-scheme, so an explicit
+ * choice from the toggle can outrank the OS. the inline script in the
+ * document head resolves the two into a single attribute before first
+ * paint, so this one block covers both routes into dark.
+ * =================================================================== */
+:root[data-theme="dark"] {
+
+  /* surfaces
+   */
+    --color-gray-1 : #101110;
+    --color-gray-2 : #131413;
+    --color-gray-3 : #151615;
+    --color-gray-4 : #171817;
+    --color-gray-5 : #191a19;
+    --color-gray-6 : #1b1c1b;
+    --color-gray-7 : #1e1f1e;
+    --color-gray-8 : #202120;
+    --color-gray-9 : #232423;
+    --color-gray-10: #262726;
+
+  /* ink
+   */
+    --color-gray-11: #353735;
+    --color-gray-12: #4a4c4a;
+    --color-gray-13: #6b6d6b;
+    --color-gray-14: #8b8d8b;
+    --color-gray-15: #a3a5a3;
+    --color-gray-16: #bcbebc;
+    --color-gray-17: #d0d2d0;
+    --color-gray-18: #e4e6e4;
+    --color-gray-19: #f2f3f2;
+
+  /* the accent is legible on paper at 45% lightness but goes muddy
+   * against a dark ground, so it is lifted rather than reused
+   */
+    --color-1      : hsla(12, 78%, 58%, 1);
+    --color-1-light: hsla(12, 78%, 66%, 1);
+
+  /* text: --color-text and --color-text-light ride the ramp, but
+   * --color-text-dark points at --color-3-dark, which stays dark
+   * because --color-3 is also the footer's background
+   */
+    --color-text-dark  : var(--color-gray-19);
+    --color-placeholder: var(--color-gray-14);
+
+  /* links: the stock hover is a dark olive that disappears here
+   */
+    --color-link-hover : var(--color-1-light);
+    --color-link-active: var(--color-1-light);
+
+  /* the stroke button inverts on hover - light fill, so the label
+   * has to go dark rather than stay white
+   */
+    --color-btn-stroke-hover-text: var(--color-gray-1);
+
+  /* the loader is --color-3 on a --color-gray-10 ground; both are
+   * dark here, which would leave the preloader looking hung
+   */
+    --color-loader: var(--color-gray-17);
+
+  /* raised chips sit above the card, not below it
+   */
+    --color-surface-raised: #2e302e;
+
+    --color-border: rgba(255, 255, 255, 0.12);
+
+    color-scheme: dark;
+}
+
+/* a soft shadow reads as nothing against a dark ground; the card
+   needs a deeper one to keep its lift on hover
+ */
+[data-theme="dark"] .works__item:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* the footer is --color-3, a shade the body now nearly matches, so
+   it needs an edge to stay a distinct panel
+ */
+[data-theme="dark"] .s-footer {
+    border-top: 1px solid var(--color-gray-11);
+}
+
+/* gray-17 is near-white here, which made the form rules shout
+ */
+[data-theme="dark"] .s-footer .contact-form input[type="text"],
+[data-theme="dark"] .s-footer .contact-form input[type="email"],
+[data-theme="dark"] .s-footer .contact-form textarea {
+    border-bottom-color: var(--color-gray-12);
+}
+
+/* the photo carries a bright backdrop; knock it back so it sits in
+   the page rather than glowing out of it
+ */
+[data-theme="dark"] .s-about__portrait img,
+[data-theme="dark"] .s-intro__content-media img {
+    filter: brightness(0.88) contrast(1.02);
+}
+
+/* --color-3 is the one dark token that must NOT flip, since it is
+   the footer's background. these two read it as a text colour, so
+   they have to be re-pointed or they render near-black on near-black
+ */
+[data-theme="dark"] .s-about,
+[data-theme="dark"] .s-intro__scroll-down a {
+    color: var(--color-text);
+}
+
+
+
+
+/* ===================================================================
+ * # RECOMMENDATIONS
+ *
+ * the template's .s-testimonials ships a Swiper set to three slides per
+ * view, which leaves a single recommendation sitting beside two empty
+ * gaps. these are laid out on the same auto-fit grid as the works cards
+ * instead, so one reads as a featured quote and a second would simply
+ * sit beside it - no carousel, no JS.
+ * =================================================================== */
+.s-testimonials {
+    padding-top   : var(--vspace-6);
+    padding-bottom: var(--vspace-1);
+}
+
+.recs {
+    display              : grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(42rem, 100%), 1fr));
+    gap                  : var(--vspace-1_5);
+    margin-top           : var(--vspace-1);
+}
+
+.recs__item {
+    display       : flex;
+    flex-direction: column;
+    max-width     : 72rem;
+    margin        : 0;
+    padding       : 0 0 0 var(--vspace-1_25);
+    border-left   : 2px solid var(--color-1);
+}
+
+.recs__quote {
+    flex   : 1 1 auto;
+    margin : 0 0 var(--vspace-1) 0;
+    padding: 0;
+    border : none;
+}
+
+/* the base sheet styles `blockquote p` directly, which outranks anything
+   set on the blockquote itself - so the type lives on the paragraphs
+ */
+.recs__quote p {
+    font-family  : var(--font-2);
+    font-size    : var(--text-size);
+    font-style   : italic;
+    font-weight  : 400;
+    line-height  : 1.6;
+    color        : var(--color-text);
+    margin-bottom: var(--vspace-0_75);
+}
+
+.recs__quote p:last-child {
+    margin-bottom: 0;
+}
+
+.recs__author {
+    display    : flex;
+    align-items: center;
+    gap        : var(--vspace-0_625);
+}
+
+/* no avatar image is hosted for the recommender, so their initials stand
+   in rather than hotlinking a photo from someone else's profile
+ */
+.recs__avatar {
+    flex           : 0 0 auto;
+    display        : inline-flex;
+    align-items    : center;
+    justify-content: center;
+    width          : 4.4rem;
+    height         : 4.4rem;
+    border-radius  : 100%;
+    font-family    : var(--font-1);
+    font-size      : var(--text-sm);
+    font-weight    : 600;
+    letter-spacing : 0.02em;
+    color          : var(--color-white);
+    background-color: var(--color-1);
+}
+
+.recs__cite {
+    font-style: normal;
+}
+
+.recs__cite strong {
+    display    : block;
+    font-family: var(--font-1);
+    font-size  : var(--text-sm);
+    font-weight: 600;
+    color      : var(--color-text-dark);
+}
+
+.recs__cite span {
+    display    : block;
+    font-size  : var(--text-xs);
+    font-weight: 400;
+    line-height: 1.5;
+    color      : var(--color-text-light);
+}
+
+@media screen and (max-width: 800px) {
+    .s-testimonials {
+        padding-top: var(--vspace-5);
+    }
+
+    .recs__item {
+        padding-left: var(--vspace-1);
+    }
+}
+/* ===================================================================
+ * # THEME TOGGLE
+ *
+ * the header bar is --color-3 in both themes, so the button is styled
+ * light-on-dark once and does not need a dark-mode variant.
+ * =================================================================== */
+.theme-toggle {
+    display         : inline-flex;
+    align-items     : center;
+    justify-content : center;
+    width           : 3.8rem;
+    height          : 3.8rem;
+    padding         : 0;
+    border          : 1px solid rgba(255, 255, 255, 0.14);
+    border-radius   : 50%;
+    background-color: transparent;
+    color           : var(--color-gray-13);
+    cursor          : pointer;
+    transition      : color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus {
+    color           : var(--color-white);
+    border-color    : rgba(255, 255, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.theme-toggle:focus-visible {
+    outline       : 2px solid var(--color-1);
+    outline-offset: 2px;
+}
+
+.theme-toggle svg {
+    width : 1.8rem;
+    height: 1.8rem;
+    fill  : currentColor;
+}
+
+/* show the icon for the theme the button switches TO, so it reads as an
+   action rather than as a status readout
+ */
+.theme-toggle__moon {
+    display: block;
+}
+
+.theme-toggle__sun {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle__moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle__sun {
+    display: block;
+}
+
+/* desktop: sits beside the logo on the left of the bar
+ */
+.s-header__block {
+    display    : flex;
+    align-items: center;
+    gap        : var(--vspace-0_75);
+}
+
+/* mobile: the logo and hamburger are both absolutely placed, so the
+   button is too - parked just inside the hamburger
+ */
+@media screen and (max-width: 900px) {
+    .theme-toggle {
+        position : absolute;
+        top      : 50%;
+        right    : calc(var(--gutter) * 2 + 4.8rem);
+        transform: translateY(-50%);
+        z-index  : 102;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .theme-toggle {
+        transition: none;
+    }
 }

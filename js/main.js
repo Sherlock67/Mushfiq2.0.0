@@ -283,7 +283,8 @@
         const triggers = document.querySelectorAll('.smoothscroll');
         
         const moveTo = new MoveTo({
-            tolerance: 0,
+            // clear the sticky header, which is 72px tall, when jumping to a section
+            tolerance: 90,
             duration: 1200,
             easing: 'easeInOutCubic',
             container: window
@@ -294,6 +295,50 @@
         });
 
     }; // end ssMoveTo
+
+   /* theme toggle
+    * ------------------------------------------------------ */
+    const ssThemeToggle = function() {
+
+        const btn = document.querySelector('#theme-toggle');
+        if (!btn) return;
+
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+
+        const label = function(theme) {
+            btn.setAttribute('aria-label',
+                theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        };
+
+        const apply = function(theme) {
+            html.setAttribute('data-theme', theme);
+            label(theme);
+        };
+
+        // the head script already resolved the starting theme; just sync the label
+        label(html.getAttribute('data-theme'));
+
+        btn.addEventListener('click', function() {
+            const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            apply(next);
+            try {
+                localStorage.setItem('theme', next);
+            } catch (e) {
+                // private mode - the choice holds for this page only
+            }
+        });
+
+        // keep following the OS for as long as the visitor has not chosen
+        mq.addEventListener('change', function(e) {
+            let stored = null;
+            try {
+                stored = localStorage.getItem('theme');
+            } catch (err) { /* private mode */ }
+            if (stored !== 'dark' && stored !== 'light') apply(e.matches ? 'dark' : 'light');
+        });
+
+    }; // end ssThemeToggle
+
 
 
    /* Initialize
@@ -308,6 +353,7 @@
         ssSwiper();
         ssAlertBoxes();
         ssMoveTo();
+        ssThemeToggle();
 
     })();
 

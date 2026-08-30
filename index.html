@@ -4,15 +4,28 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
     <title>Mushfiq</title>
     <script>
         document.documentElement.classList.remove('no-js');
         document.documentElement.classList.add('js');
     </script>
+    <script>
+        /* resolve the theme before first paint, so a dark-mode visitor never
+           sees a white flash. an explicit choice wins; otherwise follow the OS. */
+        (function () {
+            var stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (e) { /* private mode */ }
+            var theme = (stored === 'dark' || stored === 'light')
+                ? stored
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <link rel="stylesheet" href="css/vendor.css">
-    <link rel="stylesheet" href="css/styles.css?v=2">
+    <link rel="stylesheet" href="css/styles.css?v=3">
 </head>
 
 <body id="top">
@@ -33,6 +46,17 @@
                         </a>
                     </div>
                     <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
+                    <button class="theme-toggle" id="theme-toggle" type="button"
+                        aria-label="Switch to dark theme">
+                        <svg class="theme-toggle__moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            aria-hidden="true" focusable="false">
+                            <path d="M12.3 22c-2.8 0-5.2-1-7.2-3S2.1 14.6 2.1 11.8c0-2.6.8-4.8 2.5-6.7 1.7-1.9 3.9-3 6.5-3.3.3 0 .5.1.6.3.1.2.1.5 0 .7-.5.9-.8 1.9-.8 3 0 1.9.7 3.6 2 4.9 1.3 1.3 3 2 4.9 2 1 0 2-.2 2.9-.7.2-.1.5-.1.7 0 .2.1.3.4.3.6-.3 2.5-1.4 4.6-3.3 6.3-1.9 1.4-4 2.1-6.1 2.1z" />
+                        </svg>
+                        <svg class="theme-toggle__sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                            aria-hidden="true" focusable="false">
+                            <path d="M12 17c-1.4 0-2.6-.5-3.5-1.5C7.5 14.6 7 13.4 7 12s.5-2.6 1.5-3.5C9.4 7.5 10.6 7 12 7s2.6.5 3.5 1.5c1 .9 1.5 2.1 1.5 3.5s-.5 2.6-1.5 3.5c-.9 1-2.1 1.5-3.5 1.5zm-8-4H1c-.3 0-.5-.1-.7-.3-.2-.2-.3-.4-.3-.7s.1-.5.3-.7c.2-.2.4-.3.7-.3h3c.3 0 .5.1.7.3.2.2.3.4.3.7s-.1.5-.3.7c-.2.2-.4.3-.7.3zm19 0h-3c-.3 0-.5-.1-.7-.3-.2-.2-.3-.4-.3-.7s.1-.5.3-.7c.2-.2.4-.3.7-.3h3c.3 0 .5.1.7.3.2.2.3.4.3.7s-.1.5-.3.7c-.2.2-.4.3-.7.3zm-11-8V2c0-.3.1-.5.3-.7.2-.2.4-.3.7-.3s.5.1.7.3c.2.2.3.4.3.7v3c0 .3-.1.5-.3.7-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.2-.2-.3-.4-.3-.7zm0 19v-3c0-.3.1-.5.3-.7.2-.2.4-.3.7-.3s.5.1.7.3c.2.2.3.4.3.7v3c0 .3-.1.5-.3.7-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.2-.2-.3-.4-.3-.7zM5.6 7 4.55 5.95c-.2-.2-.3-.44-.3-.72s.1-.53.3-.75c.2-.2.44-.3.73-.3.28 0 .52.1.72.3L7.05 5.6c.18.2.28.43.28.7 0 .28-.1.52-.28.7-.18.2-.4.3-.68.31-.28 0-.53-.1-.75-.31zm12.7 12.8-1.03-1.08c-.18-.2-.28-.44-.28-.72s.1-.52.3-.72c.18-.2.4-.3.68-.3.28-.02.53.08.75.3l1.08 1.02c.2.2.3.44.3.72s-.1.53-.3.75c-.2.2-.44.3-.72.3s-.53-.1-.75-.3zM16.95 7c-.18-.18-.28-.4-.28-.68-.01-.28.09-.53.3-.75l1.03-1.08c.2-.2.44-.3.72-.3s.53.1.75.3c.2.2.3.44.3.73 0 .28-.1.52-.3.72L18.4 7c-.2.18-.43.28-.7.28-.28 0-.52-.1-.72-.28zM4.55 19.45c-.2-.2-.3-.44-.3-.72s.1-.53.3-.75l1.02-1.03c.2-.2.44-.3.73-.3.28-.01.52.09.72.3.2.18.3.4.31.68 0 .28-.1.53-.31.75L5.98 19.45c-.2.2-.43.3-.7.3-.28 0-.52-.1-.73-.3z" />
+                        </svg>
+                    </button>
                 </div>
                 <nav class="s-header__nav">
                     <ul class="s-header__menu-links">
@@ -119,9 +143,14 @@
                     <div class="s-about__intro">
                         <div class="s-about__intro-text">
                             <p class="attention-getter">
-                                I&rsquo;m a Software Engineer at NexKraft Limited, where I build backend systems for
-                                TIB Finance &mdash; a financial platform handling payments, gateway integrations and
-                                bulk transaction processing.
+                                I&rsquo;m a Software Engineer at Advanced Software Development, currently working on
+                                Quick Transaction Pro for Standard Chartered Bank &mdash; building the .NET Core
+                                services and relational data layer behind it.
+                            </p>
+                            <p>
+                                Before that I spent close to two years at NexKraft Limited on TIB Finance, a payments
+                                platform where I worked on gateway and portal authentication, bulk payment processing
+                                and the SDK clients used to integrate it.
                             </p>
                             <p>
                                 I earned my Bachelor&rsquo;s in Computer Science and Engineering from East West
@@ -137,7 +166,7 @@
 
                     <ul class="s-about__stats">
                         <li>
-                            <span class="s-about__stats-num">3+</span>
+                            <span class="s-about__stats-num">4+</span>
                             <span class="s-about__stats-label">Years building software</span>
                         </li>
                         <li>
@@ -250,7 +279,7 @@
                                 learning new things and enhance my skills.</em>
                         </p>
                         <ul class="resume-summary__list">
-                            <li>Over 2 years of experience in Microsoft .NET technologies</li>
+                            <li>Over 4 years of experience in Microsoft .NET technologies</li>
                             <li>Capable of developing and managing projects end to end</li>
                         </ul>
                     </div>
@@ -265,6 +294,7 @@
                                 <p class="experience__company">Advanced Software Development</p>
                                 <p class="experience__where">
                                     <span class="experience__date">Jul 2025 &ndash; Present</span>
+                                    <span class="experience__location">Morning Glory, Concord Colosseum, House# 19, Road 13C, Dhaka 1213</span>
                                 </p>
                             </div>
                             <p class="experience__summary">
@@ -436,10 +466,52 @@
                 </div>
             </div>
         </section>
+        <section id="recommendations" class="s-testimonials">
+            <div class="row">
+                <div class="column xl-12">
+                    <div class="section-header" data-num="05">
+                        <h2 class="text-display-title">Recommendations.</h2>
+                    </div>
+
+                    <div class="recs">
+                        <figure class="recs__item">
+                            <blockquote class="recs__quote">
+                                <p>
+                                    I had the pleasure of working with Mushfiq as a university project partner, and I
+                                    can confidently say he is one of the most dedicated and talented individuals I&rsquo;ve
+                                    collaborated with. His problem-solving skills and ability to think critically stood
+                                    out, especially when we worked on the Algorithm Visualizer project. He consistently
+                                    approached challenges with a structured mindset, ensuring that we built an efficient
+                                    and user-friendly solution.
+                                </p>
+                                <p>
+                                    Now, as a .NET Developer, Mushfiq continues to demonstrate his strong technical
+                                    expertise and commitment to growth. His teamwork and communication skills make him a
+                                    valuable asset to any team &mdash; he listens, collaborates, and always brings fresh
+                                    ideas to the table. Beyond that, his eagerness to learn and improve sets him apart.
+                                </p>
+                                <p>
+                                    I have no doubt that Mushfiq will continue to excel in his career, and I highly
+                                    recommend him to anyone looking for a skilled and dedicated developer.
+                                </p>
+                            </blockquote>
+                            <figcaption class="recs__author">
+                                <span class="recs__avatar" aria-hidden="true">AN</span>
+                                <cite class="recs__cite">
+                                    <strong>Al Shahriar Niloy</strong>
+                                    <span>Software Engineer, Sapia.ai</span>
+                                    <span>7 March 2025</span>
+                                </cite>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
         <footer id="footer" class="s-footer target-section">
             <div class="row">
                 <div class="column lg-12">
-                    <div class="section-header light-on-dark" data-num="05">
+                    <div class="section-header light-on-dark" data-num="06">
                         <h2 class="text-display-title">Get In Touch.</h2>
                     </div>
                 </div>
