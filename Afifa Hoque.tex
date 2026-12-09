@@ -1,0 +1,174 @@
+\documentclass[11pt,a4paper]{article}
+
+% --------- Packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[top=1.6cm,bottom=1.6cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% --------- Colours ----------
+\definecolor{accent}{HTML}{1F4E79}
+\definecolor{muted}{HTML}{555555}
+\hypersetup{colorlinks=true,urlcolor=accent,
+    pdftitle={Afifa Hoque - Curriculum Vitae},
+    pdfauthor={Afifa Hoque}}
+
+% --------- Formatting ----------
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}
+    {\large\bfseries\color{accent}}{}{0pt}{\MakeUppercase}
+    [\vspace{2pt}{\color{accent}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{12pt}{7pt}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=2pt,topsep=2pt,parsep=0pt,
+    label={\color{accent}\textbullet}}
+
+% --------- Custom commands ----------
+% \entry{Title}{Date}{Organisation}
+\newcommand{\entry}[3]{%
+    \textbf{#1}\hfill{\color{muted}\small #2}\par
+    \textit{#3}\par\vspace{6pt}}
+
+% \activity{Organisation}{Role}{Date}
+\newcommand{\activity}[3]{%
+    \item \textbf{#1} -- #2\hfill{\color{muted}\small #3}}
+
+\begin{document}
+
+% =============== HEADER ===============
+\begin{minipage}[c]{0.77\textwidth}
+    {\Huge\bfseries\color{accent} Afifa Hoque}\par
+    \vspace{8pt}
+    Alabdirtek, P.O: Cantonment, P.S: Pallabi, Dhaka\par
+    \vspace{3pt}
+    \textbf{Phone:} \href{tel:+8801638311903}{+880 1638-311903}\par
+    \vspace{3pt}
+    \textbf{Email:} \href{mailto:afifahoquen@gmail.com}{afifahoquen@gmail.com}\par
+    \vspace{3pt}
+    \textbf{LinkedIn:} \href{https://www.linkedin.com/in/afifaa-hoque/}{linkedin.com/in/afifaa-hoque}
+\end{minipage}%
+\hfill
+\begin{minipage}[c]{0.2\textwidth}
+    \raggedleft
+    \includegraphics[width=2.8cm]{images/afifa_photo.jpg}
+\end{minipage}
+
+% =============== OBJECTIVE ===============
+\section{Career Objective}
+A results-driven and innovative professional with a proven track record, seeking a
+challenging role to contribute to the company's success and enhance team performance.
+
+% =============== EXPERIENCE ===============
+\section{Work Experience}
+\entry{Technical Support Engineer}{Oct 2025 -- May 2026}{eFoli LLC}
+\entry{IT Executive}{Aug 2023 -- Sep 2024}{EntryLab}
+\entry{Junior Lecturer}{Sep 2021 -- Jul 2023}{Daffodil Institute of IT, Chattogram}
+\entry{Script Examiner}{Oct 2022 -- May 2023}{Bangladesh Technical Education Board}
+\entry{Intern, Digital Marketing}{}{GAOTek Inc.}
+\entry{Intern, M2M Communications}{}{GAOTek Inc.}
+
+% =============== RESEARCH ===============
+\section{Research Experience}
+\textbf{Research Assistant}\par
+Development of metamaterial filters for bit sequence conversion-based information
+encoding applications.\par
+\vspace{3pt}
+\textit{Supervised by Dr. Touhidul Alam, Assistant Professor, Department of Electrical
+and Electronic Engineering, IIUC}
+
+% =============== EDUCATION ===============
+\section{Academic Qualification}
+\entry{Bachelor of Science (BSc) in Computer Science \& Engineering}{}{International Islamic University Chittagong}
+\entry{Higher Secondary Certificate (HSC), Science}{}{Mohila College Chattogram}
+\textbf{Secondary School Certificate (SSC), Science}\par
+\textit{Al-Zaber Institute}
+
+% =============== SKILLS ===============
+\section{Skills}
+\begin{minipage}[t]{0.40\textwidth}
+    \textbf{Technical Skills}
+    \begin{itemize}
+        \item Proficient in MS Office
+        \item PowerPoint Designing
+        \item Documentation
+        \item Teaching
+        \item Content Writing
+        \item Basic Programming Languages
+    \end{itemize}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.56\textwidth}
+    \textbf{Personal Skills}
+    \begin{itemize}
+        \item Excellent verbal and written communication in English and Bangla
+        \item Strong leadership and negotiation skills
+        \item Strong communication and presentation skills
+        \item Emotional intelligence
+    \end{itemize}
+\end{minipage}
+
+% =============== TRAINING ===============
+\section{Training, Courses \& Achievements}
+\begin{itemize}
+    \item Awarded \textbf{``Best Cadet''} by the Bangladesh National Cadet Corps (BNCC)
+    \item \textbf{Best Project}, Intra School Science Fair, 2011
+    \item Participated in an \textbf{Industrial Workshop} by ITCAP
+    \item Participated in the \textbf{Devnet Ltd.} and \textbf{LEADS Corporation Ltd.} Bootcamps
+    \item Completed a workshop on \textbf{Android App Development} by IEEE IIUC Student Branch
+    \item Course in \textbf{Photoshop and Graphic Designing}
+    \item Participated in the \textbf{4\textsuperscript{th} Global Youth Summit 2017} organized by SAYA
+    \item Attended \textbf{Daffodil International Model United Nations 2020}, arranged by
+          Daffodil International University
+    \item Attended \textbf{NSTUMUN'20}, arranged by Noakhali Science \& Technology University
+\end{itemize}
+
+% =============== ACTIVITIES ===============
+\section{Extra-Curricular Activities}
+\begin{itemize}
+    \activity{IIUC Model UN Club}{Executive Member}{Jul 2017 -- Present}
+    \activity{Youth Voice of Bangladesh}{Volunteer}{Sep 2017 -- Dec 2020}
+    \activity{IIUC Photography Society}{General Member}{Feb 2019 -- Nov 2020}
+    \activity{IEEE IIUC Student Branch}{General Member}{Nov 2016 -- Oct 2017}
+    \activity{Bangladesh National Cadet Corps}{Corporal}{Jul 2013 -- Jul 2015}
+\end{itemize}
+
+% =============== REFERENCES ===============
+\section{References}
+\begin{minipage}[t]{0.48\textwidth}
+    \textbf{Dr. Touhidul Alam}\par
+    Assistant Professor\par
+    Department of CSE, IIUC\par
+    Email: \href{mailto:touhid13@iiuc.ac.bd}{touhid13@iiuc.ac.bd}\par
+    Phone: +880 1518-427785
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \textbf{Md. Faruque Islam}\par
+    Principal\par
+    Daffodil Institute of IT, Chattogram\par
+    Email: \href{mailto:dd.ctg@diit.info}{dd.ctg@diit.info}\par
+    Phone: +880 1713-493257
+\end{minipage}
+
+% =============== DECLARATION ===============
+% Kept together so the signature never splits from the declaration.
+\vspace{16pt}
+\begin{minipage}{\textwidth}
+    I do hereby declare that the above statements are correct and complete to the best
+    of my knowledge.
+
+    \vspace{32pt}
+    \rule{5cm}{0.4pt}\par
+    \textbf{Afifa Hoque}
+\end{minipage}
+
+\end{document}
