@@ -1,17 +1,17 @@
 <section id="works" class="s-works target-section">
     <div class="row">
         <div class="column xl-12">
-            <div class="section-header" data-num="05">
+            <div class="section-header" data-num="05" appReveal>
                 <h2 class="text-display-title">Selected Works.</h2>
             </div>
-            <p class="works__intro">
+            <p class="works__intro" appReveal>
                 A few of the things I&rsquo;ve built outside of client work &mdash; mostly backend-heavy
                 .NET projects where I got to own the architecture end to end.
             </p>
 
             <div class="works">
                 @for (work of works; track work.title) {
-                    <article class="works__item">
+                    <article class="works__item" appReveal>
                         <div class="works__body">
                             <p class="works__cat">{{ work.category }}</p>
                             <h3 class="works__title">

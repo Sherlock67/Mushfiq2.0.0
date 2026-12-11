@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, afterNextRender, inject, signal } from '@angular/core';
+import { Reveal } from '../../core/reveal';
 import { SmoothScroll } from '../../core/smooth-scroll';
 import { CV_URL } from '../../data/profile';
 import { FOOTER_SOCIAL } from '../../data/social';
@@ -9,7 +10,7 @@ import { Contact } from '../contact/contact';
 const SHOW_AFTER_PX = 900;
 
 @Component({
-  imports: [Contact, SmoothScroll],
+  imports: [Contact, Reveal, SmoothScroll],
   selector: 'app-footer',
   templateUrl: './footer.html',
   host: { '(window:scroll)': 'update()' },

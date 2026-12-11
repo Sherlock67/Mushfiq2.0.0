@@ -1,10 +1,10 @@
 <section id="about" class="s-about target-section">
     <div class="row s-about__content">
         <div class="column xl-12">
-            <div class="section-header" data-num="01">
+            <div class="section-header" data-num="01" appReveal>
                 <h2 class="text-display-title">About Me.</h2>
             </div>
-            <div class="s-about__intro">
+            <div class="s-about__intro" appReveal>
                 <div class="s-about__intro-text">
                     <p class="attention-getter">
                         I&rsquo;m a Software Engineer at Advanced Software Development, currently working on
@@ -30,7 +30,7 @@
 
             <ul class="s-about__stats">
               @for (stat of stats; track stat.label) {
-                <li>
+                <li appReveal>
                   <span class="s-about__stats-num">{{ stat.num }}</span>
                   <span class="s-about__stats-label">{{ stat.label }}</span>
                 </li>
@@ -38,7 +38,7 @@
             </ul>
             <div class="grid-list-items s-about__blocks">
 
-                <div class="grid-list-items__item s-about__block">
+                <div class="grid-list-items__item s-about__block" appReveal>
                     <h4 class="s-about__block-title">Experience</h4>
                     <ul class="s-about__list">
                       @for (job of jobs; track job.subtitle) {
@@ -49,7 +49,7 @@
                       }
                     </ul>
                 </div>
-                <div class="grid-list-items__item s-about__block">
+                <div class="grid-list-items__item s-about__block" appReveal>
                     <h4 class="s-about__block-title">Skills</h4>
 
                     <div class="skills">

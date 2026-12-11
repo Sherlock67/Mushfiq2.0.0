@@ -1,13 +1,13 @@
 <section id="recommendations" class="s-testimonials">
     <div class="row">
         <div class="column xl-12">
-            <div class="section-header" data-num="06">
+            <div class="section-header" data-num="06" appReveal>
                 <h2 class="text-display-title">Recommendations.</h2>
             </div>
 
             <div class="recs">
                 @for (rec of recommendations; track rec.name) {
-                    <figure class="recs__item">
+                    <figure class="recs__item" appReveal>
                         <blockquote class="recs__quote">
                             @for (para of rec.paragraphs; track para) {
                                 <p>{{ para }}</p>

@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { Reveal } from '../../core/reveal';
 import { COMPETITIONS } from '../../data/competitions';
 
 @Component({
-  imports: [],
+  imports: [Reveal],
   selector: 'app-competitions',
   templateUrl: './competitions.html',
 })

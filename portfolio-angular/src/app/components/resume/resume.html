@@ -1,10 +1,10 @@
 <section id="resume" class="s-about target-section">
     <div class="row s-about__content">
-        <div class="section-header" data-num="02">
+        <div class="section-header" data-num="02" appReveal>
             <h2 class="text-display-title">Resume</h2>
         </div>
         <div class="column xl-12">
-            <p>
+            <p appReveal>
                 Aspiring to leverage my expertise as a Software Engineer specializing in the .NET Framework to
                 design and
                 develop scalable, high-performance applications. I aim to contribute innovative solutions that
@@ -15,7 +15,7 @@
             </p>
         </div>
         <div class="column xl-12">
-            <div class="resume-summary">
+            <div class="resume-summary" appReveal>
                 <h4 class="resume-summary__name">Mushfiqul Alam</h4>
                 <p class="resume-summary__tagline">
                     <em>I am seeking to work in a challenging and innovative environment so that I can keep
@@ -28,11 +28,11 @@
             </div>
         </div>
         <div class="column xl-12">
-            <h3 class="experience__heading">Professional Experience</h3>
+            <h3 class="experience__heading" appReveal>Professional Experience</h3>
 
             <div class="experience">
                 @for (job of jobs; track job.subtitle) {
-                  <article class="experience__item">
+                  <article class="experience__item" appReveal>
                     <div class="experience__meta">
                       <h4 class="experience__role">{{ job.title }}</h4>
                       <p class="experience__company">{{ job.subtitle }}</p>

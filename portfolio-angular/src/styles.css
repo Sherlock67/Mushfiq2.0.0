@@ -12,3 +12,31 @@ app-footer,
 app-contact {
   display: block;
 }
+
+/* Scroll reveal: the appReveal directive (src/app/core/reveal.ts) adds these classes.
+   .reveal               waiting below the screen: invisible and pushed down a little
+   .reveal.is-revealed   scrolled into view: fade in and slide up to its real place
+   When the fade ends the directive removes both classes again. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* belt and braces: never hide or move anything for visitors who asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

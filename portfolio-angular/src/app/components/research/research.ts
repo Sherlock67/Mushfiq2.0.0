@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { Reveal } from '../../core/reveal';
 import { PUBLICATIONS } from '../../data/research';
 
 @Component({
-  imports: [],
+  imports: [Reveal],
   selector: 'app-research',
   templateUrl: './research.html',
 })

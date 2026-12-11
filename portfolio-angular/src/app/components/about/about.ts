@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
+import { Reveal } from '../../core/reveal';
 import { SKILL_GROUPS, STATS } from '../../data/about';
 import { EXPERIENCE } from '../../data/experience';
 
 @Component({
-  imports: [],
+  imports: [Reveal],
   selector: 'app-about',
   templateUrl: './about.html',
 })

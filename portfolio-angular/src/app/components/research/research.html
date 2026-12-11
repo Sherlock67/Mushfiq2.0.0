@@ -1,10 +1,10 @@
 <section id="research" class="s-about target-section">
     <div class="row s-about__content">
-        <div class="section-header" data-num="03">
+        <div class="section-header" data-num="03" appReveal>
             <h2 class="text-display-title">Research.</h2>
         </div>
         <div class="column xl-12">
-            <p class="research__intro">
+            <p class="research__intro" appReveal>
                 Applying machine learning to medical imaging, with a focus on classifying dopamine
                 transporter (DaT) SPECT scans from multiple centers.
             </p>
@@ -12,7 +12,7 @@
         <div class="column xl-12">
             <div class="experience research">
                 @for (paper of papers; track paper.title) {
-                    <article class="experience__item">
+                    <article class="experience__item" appReveal>
                         <div class="experience__meta">
                             <h4 class="experience__role">{{ paper.title }}</h4>
                             <p class="experience__company">{{ paper.subtitle }}</p>

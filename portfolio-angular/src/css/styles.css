@@ -3523,10 +3523,20 @@ td:last-child {
 
 /* --------------------------------------------------------------------
  * ## intro transitions
+ *
+ * Everything below starts hidden. The preloader adds .ss-show to <body>
+ * once it has faded out, and each piece then animates in on its own delay:
+ *
+ *   0.15s  photo fades in and slowly zooms out (1.08 -> 1)
+ *   0.30s  "Hello" rises
+ *   0.45s  headline, one line after another (0.45 / 0.57 / 0.69s)
+ *   0.90s  buttons rise
+ *   1.00s  "Get My CV" slides in from the left
+ *   1.20s  social icons + scroll-down arrow fade in
+ *   1.50s  header bar fades in
  * -------------------------------------------------------------------- */
 .s-header__inner,
 .s-intro__content-media,
-.s-intro__content-title,
 .s-intro__content-pretitle,
 .s-intro__content-btns,
 .s-intro__btn-download,
@@ -3550,10 +3560,36 @@ td:last-child {
     transform          : translate(0.2em, 150px);
 }
 
-.s-intro__content-title,
 .s-intro__content-btns {
     transition-property: opacity, transform;
     transform          : translateY(150px);
+}
+
+/* headline lines: the outer span is a window that clips (the "mask"),
+   the inner span starts below that window and rises into it.
+   The padding / negative margin pair gives letters like g and y room
+   below the baseline without changing the spacing between lines. */
+.s-intro__line {
+    display       : block;
+    overflow      : hidden;
+    padding-bottom: 0.12em;
+    margin-bottom : -0.12em;
+}
+
+.s-intro__line-inner {
+    display   : inline-block;
+    transform : translateY(120%);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* photo: the frame clips, the image inside it zooms out */
+.s-intro__content-media {
+    overflow: hidden;
+}
+
+.s-intro__content-media img {
+    transform : scale(1.08);
+    transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .s-intro__btn-download {
@@ -3578,12 +3614,17 @@ td:last-child {
     transform: translate(0.2em, 0);
 }
 
-.no-js .s-intro__content-title,
 .no-js .s-intro__content-btns,
-.ss-show .s-intro__content-title,
 .ss-show .s-intro__content-btns {
     opacity  : 1;
     transform: translateY(0);
+}
+
+.no-js .s-intro__line-inner,
+.ss-show .s-intro__line-inner,
+.no-js .s-intro__content-media img,
+.ss-show .s-intro__content-media img {
+    transform: none;
 }
 
 .no-js .s-intro__btn-download,
@@ -3602,19 +3643,26 @@ td:last-child {
     transition-delay: 0.3s;
 }
 
-.no-js .s-intro__content-title,
-.ss-show .s-intro__content-title {
+.ss-show .s-intro__line:nth-child(1) .s-intro__line-inner {
     transition-delay: 0.45s;
+}
+
+.ss-show .s-intro__line:nth-child(2) .s-intro__line-inner {
+    transition-delay: 0.57s;
+}
+
+.ss-show .s-intro__line:nth-child(3) .s-intro__line-inner {
+    transition-delay: 0.69s;
 }
 
 .no-js .s-intro__content-btns,
 .ss-show .s-intro__content-btns {
-    transition-delay: 0.6s;
+    transition-delay: 0.9s;
 }
 
 .no-js .s-intro__btn-download,
 .ss-show .s-intro__btn-download {
-    transition-delay: 0.75s;
+    transition-delay: 1s;
 }
 
 .no-js .s-intro__social,
@@ -3627,6 +3675,18 @@ td:last-child {
 .no-js .s-header__inner,
 .ss-show .s-header__inner {
     transition-delay: 1.5s;
+}
+
+/* less motion asked for: keep the fades, drop every slide and zoom
+   (things simply appear in their final place) */
+@media (prefers-reduced-motion: reduce) {
+    .s-intro__content-pretitle,
+    .s-intro__content-btns,
+    .s-intro__btn-download,
+    .s-intro__line-inner,
+    .s-intro__content-media img {
+        transition-property: opacity;
+    }
 }
 
 /* ------------------------------------------------------------------- 
@@ -3687,8 +3747,10 @@ td:last-child {
         color    : white;
     }
 
-    .s-intro__content-title br {
-        display: none;
+    /* centred and smaller here: let the three lines flow together like a
+       sentence instead of stacking (inline-block still clips) */
+    .s-intro__line {
+        display: inline-block;
     }
 
     .s-intro__content-btns {
@@ -5319,6 +5381,85 @@ td:last-child {
 }
 
 /* --------------------------------------------------------------------
+ * ## hover effects
+ *
+ * New hover states sit inside @media (hover: hover), which only matches
+ * devices with a real mouse or trackpad. On a phone, a tap would
+ * otherwise leave an element stuck in its hover state.
+ * :focus-within gives keyboard users the same highlight when they tab
+ * onto a link inside the card.
+ * -------------------------------------------------------------------- */
+
+/* works cards: they already lift (see "## works"). The title now turns
+   accent with the card, so it is clear the whole card is about one link */
+.works__item:focus-within {
+    border-color: var(--color-1);
+}
+
+.works__item:focus-within .works__title a {
+    color: var(--color-1);
+}
+
+.works__tags li {
+    transition: border-color 0.2s ease;
+}
+
+@media (hover: hover) {
+    .works__item:hover .works__title a {
+        color: var(--color-1);
+    }
+
+    .works__item:hover .works__tags li {
+        border-color: var(--color-1);
+    }
+}
+
+/* timeline entries (resume, research, competitions): the dot on the
+   spine fills with the accent, grows and gets a soft halo */
+.experience__item::before {
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.experience__list li::before {
+    transition: width 0.25s ease;
+}
+
+@media (hover: hover) {
+    .experience__item:hover::before {
+        transform       : scale(1.35);
+        background-color: var(--color-1);
+        border-color    : var(--color-1);
+        /* 20% of the accent colour, so the halo follows light / dark theme */
+        box-shadow      : 0 0 0 5px color-mix(in srgb, var(--color-1) 20%, transparent);
+    }
+
+    /* the little dashes in front of each bullet stretch out a touch */
+    .experience__item:hover .experience__list li::before {
+        width: 11px;
+    }
+}
+
+/* recommendations: the quote nudges right and the avatar grows */
+.recs__item,
+.recs__avatar {
+    transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+    .recs__item:hover {
+        transform: translateX(6px);
+    }
+
+    .recs__item:hover .recs__avatar {
+        transform: scale(1.1);
+    }
+}
+
+/* --------------------------------------------------------------------
  * ## motion
  * -------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
@@ -5328,7 +5469,13 @@ td:last-child {
     .skills__item,
     .skills__item:hover,
     .works__link span,
-    .works__link:hover span {
+    .works__link:hover span,
+    .recs__item,
+    .recs__item:hover,
+    .recs__avatar,
+    .recs__item:hover .recs__avatar,
+    .experience__item::before,
+    .experience__item:hover::before {
         transition: none;
         transform : none;
     }
