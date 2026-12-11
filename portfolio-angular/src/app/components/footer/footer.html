@@ -1,0 +1,72 @@
+<footer id="footer" class="s-footer target-section">
+    <div class="row">
+        <div class="column lg-12">
+            <div class="section-header light-on-dark" data-num="07">
+                <h2 class="text-display-title">Get In Touch.</h2>
+            </div>
+        </div>
+    </div>
+    <div class="row s-footer__content">
+        <div class="column xl-7 lg-7 md-12 tab-12 s-footer__block s-footer__about">
+            <app-contact></app-contact>
+        </div>
+
+        <div class="column xl-5 lg-5 md-12 tab-12 s-footer__block s-footer__site-links">
+            <div class="row">
+                <div class="column xl-6 lg-6 md-6 tab-12">
+                    <h5>Follow Me</h5>
+                    <ul class="link-list">
+                      @for (s of social; track s.label) {
+                        <li><a [href]="s.url">{{ s.label }}</a></li>
+                      }
+                    </ul>
+                </div>
+                <div class="column xl-6 md-6 tab-12">
+                    <h5>Contact Me</h5>
+                    <ul class="link-list">
+                        <li><a href="mailto:alammushfiqul366@gmail.com">alammushfiqul366&#64;gmail.com</a></li>
+                        <li><a href="tel:+8801816825025">+8801816825025</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row s-footer__buttons">
+        <div class="column xl-6 tab-12">
+            <a [href]="cvUrl" class="btn btn--stroke btn--large">Get My CV</a>
+        </div>
+    </div>
+    <div class="row s-footer__bottom">
+        <div class="column xl-6 lg-12">
+            <ul class="s-footer__social social-list">
+              @for (s of social; track s.label) {
+                <li>
+                  <a [href]="s.url">
+                    <svg xmlns="http://www.w3.org/2000/svg" [attr.viewBox]="s.viewBox" width="50px" height="50px">
+                      <path [attr.d]="s.path" [attr.fill]="s.fill" />
+                    </svg>
+                    <span class="u-screen-reader-text">{{ s.label }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+        </div>
+        <div class="column xl-6 lg-12">
+            <p class="ss-copyright">
+                <span>© Copyright Mushfiqul Alam</span>
+                <span>Design by <a href="https://www.linkedin.com/in/alammushfiqul/">Mushfiqul Alam</a></span>
+            </p>
+        </div>
+    </div>
+    <div class="ss-go-top" [class.link-is-visible]="showTop()">
+        <a class="smoothscroll" title="Back to Top" href="#top">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                style="fill: rgba(0, 0, 0, 1);transform: ;msFilter:;">
+                <path
+                    d="M5.536 21.886a1.004 1.004 0 0 0 1.033-.064l13-9a1 1 0 0 0 0-1.644l-13-9A1 1 0 0 0 5 3v18a1 1 0 0 0 .536.886z">
+                </path>
+            </svg>
+        </a>
+        <span>Back To Top</span>
+    </div>
+</footer>

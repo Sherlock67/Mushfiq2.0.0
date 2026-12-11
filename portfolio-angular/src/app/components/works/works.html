@@ -1,0 +1,41 @@
+<section id="works" class="s-works target-section">
+    <div class="row">
+        <div class="column xl-12">
+            <div class="section-header" data-num="05">
+                <h2 class="text-display-title">Selected Works.</h2>
+            </div>
+            <p class="works__intro">
+                A few of the things I&rsquo;ve built outside of client work &mdash; mostly backend-heavy
+                .NET projects where I got to own the architecture end to end.
+            </p>
+
+            <div class="works">
+                @for (work of works; track work.title) {
+                    <article class="works__item">
+                        <div class="works__body">
+                            <p class="works__cat">{{ work.category }}</p>
+                            <h3 class="works__title">
+                                <a [href]="work.url" target="_blank" rel="noopener noreferrer">{{ work.title }}</a>
+                            </h3>
+                            <p class="works__desc">{{ work.description }}</p>
+                            <ul class="works__tags">
+                                @for (tag of work.tags; track tag) {
+                                    <li>{{ tag }}</li>
+                                }
+                            </ul>
+                        </div>
+                        <div class="works__links">
+                            @for (link of work.links; track link.label) {
+                                <a class="works__link" [class.works__link--alt]="link.alt" [href]="link.href"
+                                    target="_blank" rel="noopener noreferrer">
+                                    {{ link.label }}
+                                    <span aria-hidden="true">&rarr;</span>
+                                </a>
+                            }
+                        </div>
+                    </article>
+                }
+            </div>
+        </div>
+    </div>
+</section>

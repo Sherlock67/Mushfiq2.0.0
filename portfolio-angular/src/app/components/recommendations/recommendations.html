@@ -1,0 +1,29 @@
+<section id="recommendations" class="s-testimonials">
+    <div class="row">
+        <div class="column xl-12">
+            <div class="section-header" data-num="06">
+                <h2 class="text-display-title">Recommendations.</h2>
+            </div>
+
+            <div class="recs">
+                @for (rec of recommendations; track rec.name) {
+                    <figure class="recs__item">
+                        <blockquote class="recs__quote">
+                            @for (para of rec.paragraphs; track para) {
+                                <p>{{ para }}</p>
+                            }
+                        </blockquote>
+                        <figcaption class="recs__author">
+                            <span class="recs__avatar" aria-hidden="true">{{ rec.initials }}</span>
+                            <cite class="recs__cite">
+                                <strong>{{ rec.name }}</strong>
+                                <span>{{ rec.role }}</span>
+                                <span>{{ rec.date }}</span>
+                            </cite>
+                        </figcaption>
+                    </figure>
+                }
+            </div>
+        </div>
+    </div>
+</section>

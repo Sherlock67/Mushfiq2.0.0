@@ -1,0 +1,72 @@
+<section id="resume" class="s-about target-section">
+    <div class="row s-about__content">
+        <div class="section-header" data-num="02">
+            <h2 class="text-display-title">Resume</h2>
+        </div>
+        <div class="column xl-12">
+            <p>
+                Aspiring to leverage my expertise as a Software Engineer specializing in the .NET Framework to
+                design and
+                develop scalable, high-performance applications. I aim to contribute innovative solutions that
+                drive business
+                growth while continuously expanding my technical skills and staying updated with emerging
+                technologies in
+                software development.
+            </p>
+        </div>
+        <div class="column xl-12">
+            <div class="resume-summary">
+                <h4 class="resume-summary__name">Mushfiqul Alam</h4>
+                <p class="resume-summary__tagline">
+                    <em>I am seeking to work in a challenging and innovative environment so that I can keep
+                        learning new things and enhance my skills.</em>
+                </p>
+                <ul class="resume-summary__list">
+                    <li>Over 4 years of experience in Microsoft .NET technologies</li>
+                    <li>Capable of developing and managing projects end to end</li>
+                </ul>
+            </div>
+        </div>
+        <div class="column xl-12">
+            <h3 class="experience__heading">Professional Experience</h3>
+
+            <div class="experience">
+                @for (job of jobs; track job.subtitle) {
+                  <article class="experience__item">
+                    <div class="experience__meta">
+                      <h4 class="experience__role">{{ job.title }}</h4>
+                      <p class="experience__company">{{ job.subtitle }}</p>
+                      <p class="experience__where">
+                        <span class="experience__date">{{ job.date }}</span>
+                        <span class="experience__location">{{ job.location }}</span>
+                      </p>
+                    </div>
+                    @if (job.summary) {
+                      <p class="experience__summary">{{ job.summary }}</p>
+                    }
+                    <ul class="experience__list">
+                      @for (point of job.bullets; track point) {
+                        <li>{{ point }}</li>
+                      }
+                    </ul>
+                    @if (job.demos) {
+                      <div class="experience__demos">
+                        <h5 class="experience__demos-title">Project Demos</h5>
+                        <ul class="experience__demos-list">
+                          @for (demo of job.demos; track demo.href) {
+                            <li>
+                              <a class="experience__demos-link" [href]="demo.href" target="_blank"
+                                rel="noopener noreferrer">{{ demo.label }}</a>
+                              <span class="experience__demos-client">{{ demo.client }}</span>
+                              <span>{{ demo.note }}</span>
+                            </li>
+                          }
+                        </ul>
+                      </div>
+                    }
+                  </article>
+                }
+            </div>
+        </div>
+    </div>
+</section>

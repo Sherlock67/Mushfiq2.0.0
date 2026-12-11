@@ -1,0 +1,30 @@
+<section id="competitions" class="s-about target-section">
+    <div class="row s-about__content">
+        <div class="section-header" data-num="04">
+            <h2 class="text-display-title">Competitions.</h2>
+        </div>
+        <div class="column xl-12">
+            <p class="research__intro">
+                Machine learning competitions where I put research ideas up against a leaderboard and a
+                held-out test set.
+            </p>
+        </div>
+        <div class="column xl-12">
+            <div class="experience research">
+                @for (item of competitions; track item.title) {
+                    <article class="experience__item">
+                        <div class="experience__meta">
+                            <h4 class="experience__role">{{ item.title }}</h4>
+                            <p class="experience__company">{{ item.subtitle }}</p>
+                        </div>
+                        <ul class="experience__list">
+                            @for (point of item.bullets; track point) {
+                                <li>{{ point }}</li>
+                            }
+                        </ul>
+                    </article>
+                }
+            </div>
+        </div>
+    </div>
+</section>

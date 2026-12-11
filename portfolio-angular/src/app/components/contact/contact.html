@@ -1,0 +1,39 @@
+<form id="contact-form" class="contact-form" method="POST" novalidate [formGroup]="form"
+    [class.was-validated]="wasValidated()" (ngSubmit)="onSubmit($event)">
+    <div class="contact-form__row">
+        <div class="contact-form__field">
+            <label for="cf-name">Name</label>
+            <input class="u-fullwidth" type="text" id="cf-name" name="from_name" formControlName="name"
+                autocomplete="name" placeholder="Your name" required>
+        </div>
+        <div class="contact-form__field">
+            <label for="cf-email">Your email</label>
+            <input class="u-fullwidth" type="email" id="cf-email" name="reply_to" formControlName="email"
+                autocomplete="email" placeholder="you@example.com" required>
+        </div>
+    </div>
+    <div class="contact-form__field">
+        <label for="cf-subject">Subject</label>
+        <input class="u-fullwidth" type="text" id="cf-subject" name="subject" formControlName="subject"
+            placeholder="What is this about?" required>
+    </div>
+    <div class="contact-form__field">
+        <label for="cf-message">Message</label>
+        <textarea class="u-fullwidth" id="cf-message" name="message" formControlName="message" rows="5"
+            placeholder="Your message" required></textarea>
+    </div>
+    <!-- honeypot: hidden from humans, bots fill every field they find.
+         aria-hidden + tabindex keep it away from screen readers too. -->
+    <div class="contact-form__hp" aria-hidden="true">
+        <label for="cf-website">Website</label>
+        <input type="text" id="cf-website" name="website" formControlName="website" tabindex="-1"
+            autocomplete="off">
+    </div>
+
+    <button type="submit" class="btn btn--primary contact-form__submit" [disabled]="sending()">
+        {{ sending() ? 'Sending...' : 'Send Message' }}
+    </button>
+    <p class="contact-form__status" id="contact-status" role="status" aria-live="polite"
+        [class.is-pending]="status().state === 'pending'" [class.is-success]="status().state === 'success'"
+        [class.is-error]="status().state === 'error'">{{ status().message }}</p>
+</form>

@@ -1,0 +1,49 @@
+<section id="intro" class="s-intro target-section">
+    <div class="row s-intro__content width-sixteen-col">
+        <div class="column lg-12 s-intro__content-inner grid-block grid-16">
+            <div class="s-intro__content-text">
+                <div class="s-intro__content-pretitle text-pretitle">Hello</div>
+                <h1 class="s-intro__content-title">
+                    I'm Mushfiqul Alam<br>
+                    a Software Engineer <br>
+                    based in Bangladesh.
+                </h1>
+                <div class="s-intro__content-btns">
+                    <a class="smoothscroll btn" href="#about">More About Me</a>
+                    <a class="smoothscroll btn btn--stroke" href="#footer">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <ul class="s-intro__social social-list">
+      @for (s of social; track s.label) {
+        <li>
+          <a [href]="s.url">
+            <svg xmlns="http://www.w3.org/2000/svg" [attr.viewBox]="s.viewBox" width="50px" height="50px">
+              <path [attr.d]="s.path" [attr.fill]="s.fill" />
+            </svg>
+            <span class="u-screen-reader-text">{{ s.label }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+    <div class="s-intro__content-media">
+        <img src="images/self.jpg" srcset="images/self.jpg 1x, images/self.jpg 2x" alt="">
+    </div>
+    <div class="s-intro__btn-download">
+        <a class="btn btn--stroke" [href]="cvUrl">Get My CV</a>
+    </div>
+    <div class="s-intro__scroll-down">
+        <a href="#about" class="smoothscroll">
+            <div class="scroll-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                    style="fill: rgba(0, 0, 0, 1);transform: ;msFilter:;">
+                    <path
+                        d="M11.178 19.569a.998.998 0 0 0 1.644 0l9-13A.999.999 0 0 0 21 5H3a1.002 1.002 0 0 0-.822 1.569l9 13z">
+                    </path>
+                </svg>
+            </div>
+            <span class="scroll-text u-screen-reader-text">Scroll Down</span>
+        </a>
+    </div>
+</section>

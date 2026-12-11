@@ -1,0 +1,14 @@
+/* Angular wraps every component in its own element, which is inline by default.
+   Make the wrappers block-level so the layout matches the old single-page markup. */
+app-header,
+app-intro,
+app-about,
+app-resume,
+app-research,
+app-competitions,
+app-works,
+app-recommendations,
+app-footer,
+app-contact {
+  display: block;
+}

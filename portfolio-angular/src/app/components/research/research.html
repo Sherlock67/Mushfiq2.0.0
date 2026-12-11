@@ -1,0 +1,39 @@
+<section id="research" class="s-about target-section">
+    <div class="row s-about__content">
+        <div class="section-header" data-num="03">
+            <h2 class="text-display-title">Research.</h2>
+        </div>
+        <div class="column xl-12">
+            <p class="research__intro">
+                Applying machine learning to medical imaging, with a focus on classifying dopamine
+                transporter (DaT) SPECT scans from multiple centers.
+            </p>
+        </div>
+        <div class="column xl-12">
+            <div class="experience research">
+                @for (paper of papers; track paper.title) {
+                    <article class="experience__item">
+                        <div class="experience__meta">
+                            <h4 class="experience__role">{{ paper.title }}</h4>
+                            <p class="experience__company">{{ paper.subtitle }}</p>
+                            @if (paper.date || paper.location) {
+                                <p class="experience__where">
+                                    <span class="experience__date">{{ paper.date }}</span>
+                                    <span class="experience__location">{{ paper.location }}</span>
+                                </p>
+                            }
+                        </div>
+                        @if (paper.summary) {
+                            <p class="experience__summary">{{ paper.summary }}</p>
+                        }
+                        <ul class="experience__list">
+                            @for (point of paper.bullets; track point) {
+                                <li>{{ point }}</li>
+                            }
+                        </ul>
+                    </article>
+                }
+            </div>
+        </div>
+    </div>
+</section>
