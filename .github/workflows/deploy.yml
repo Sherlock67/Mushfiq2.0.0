@@ -1,0 +1,62 @@
+# Builds the Angular site and publishes it to GitHub Pages.
+# Runs on every push to angular-version, or by hand from the Actions tab ("Run workflow").
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [angular-version]
+  workflow_dispatch:
+
+# what the workflow's token may do: read the code, publish to Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# if two pushes land close together, let the first deploy finish instead of cancelling it
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portfolio-angular
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Install Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: portfolio-angular/package-lock.json
+
+      - name: Install packages
+        run: npm ci
+
+      # the site lives at https://<user>.github.io/<repo>/, so every file path must start with /<repo>/
+      - name: Build
+        run: npx ng build --base-href "/${{ github.event.repository.name }}/"
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the built site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: portfolio-angular/dist/portfolio-angular/browser
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
